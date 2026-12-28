@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Live Demo Site — HexBytes Ecommerce</title>
+<meta name="description" content="Client ki puri online dukaan — live demo site. Products, cart aur WhatsApp order ke saath.">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#f4faf7;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.loading{position:fixed;inset:0;display:grid;place-items:center;color:#0f766e;font-weight:900;text-align:center;padding:24px}
+iframe{position:fixed;inset:0;width:100%;height:100dvh;border:0;display:block;background:#f4faf7}
+</style>
+</head>
+<body>
+<div class="loading">▶ Live demo site khul rahi hai…</div>
+<iframe id="site" title="Live Demo Store" allow="clipboard-write"></iframe>
+<noscript><p style="padding:24px;text-align:center"><a href="index.html?live=1">Live demo site kholo</a></p></noscript>
+<script>
+(function(){
+  var frame=document.getElementById('site');
+  function load(){ frame.src='index.html?live=1'+(location.hash||''); }
+  try{
+    if(location.hash.indexOf('#store=')===0){
+      var c=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(7)))));
+      if(c&&c.biz) document.title=c.biz+' — Online Store | Live Demo';
+    }
+  }catch(e){}
+  load();
+  addEventListener('hashchange',load);
+})();
+</script>
+</body>
+</html>
