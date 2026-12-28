@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo Store Generator — Client ki Dukaan, 1 Minute Me</title>
+<meta name="description" content="Client ka naam aur category daalo, 3D demo online store ready — link WhatsApp par bhejo.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#071018;--card:#0e1c28;--line:#1d3648;--txt:#eef7fa;--mut:#9db8c4;--acc:#14b8a6;--acc2:#f59e0b;--r:18px}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#134e4a55,transparent),radial-gradient(700px 400px at 0 10%,#7c2d1255,transparent),var(--bg);color:var(--txt);overflow-x:hidden}
+a{color:inherit}button{font:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:auto;padding:18px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0}
+.logo{font-weight:900;font-size:20px}.logo b{color:var(--acc)}
+.pill{border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--mut);font-size:13px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:center;padding:26px 0 10px}
+h1{font-size:clamp(34px,6vw,62px);line-height:1.02;letter-spacing:-.5px}
+h1 span{background:linear-gradient(90deg,var(--acc),#5eead4,var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);font-size:17px;margin:14px 0 20px;line-height:1.55}
+.panel{background:linear-gradient(160deg,#102636,#0a1824);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 24px 60px #0008}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{font-size:13px;color:var(--mut);display:block;margin:0 0 6px}
+input,select{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#08141f;color:var(--txt);font-size:16px}
+.field{margin-bottom:12px}
+.themes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.theme{border:2px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;background:#08141f;color:var(--txt);font-size:12px}
+.theme i{display:block;height:26px;border-radius:8px;margin-bottom:6px}
+.theme.on{border-color:var(--acc);box-shadow:0 0 0 3px #14b8a633}
+.btn{border:0;border-radius:14px;padding:15px 18px;font-weight:800;font-size:16px;background:linear-gradient(90deg,var(--acc),#0d9488);color:#fff;width:100%;box-shadow:0 12px 28px #14b8a644;transition:transform .15s}
+.btn:active{transform:scale(.98)}
+.btn.alt{background:#132b3d;box-shadow:none;border:1px solid var(--line)}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.note{font-size:13px;color:var(--mut);margin-top:10px;line-height:1.5}
+/* 3D phone */
+.stage{perspective:1200px;display:flex;justify-content:center;padding:10px 0}
+.phone{width:min(340px,88vw);aspect-ratio:9/18.5;background:#0b1620;border:10px solid #1b2b38;border-radius:42px;overflow:hidden;transform:rotateY(-14deg) rotateX(4deg);box-shadow:34px 44px 80px #000c,-8px 0 0 #2b4356;transition:transform .5s;position:relative}
+.phone:hover{transform:rotateY(-4deg) rotateX(1deg)}
+.notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:96px;height:20px;background:#1b2b38;border-radius:999px;z-index:5}
+.screen{height:100%;overflow:hidden;display:flex;flex-direction:column}
+.storehead{padding:38px 16px 14px;color:#fff}
+.storehead small{opacity:.85}.storehead h2{font-size:24px;line-height:1.15;margin:2px 0}
+.searchbar{margin:0 14px;background:#ffffff22;border:1px solid #ffffff33;border-radius:12px;padding:10px 12px;font-size:13px;color:#e8f6f8}
+.minigrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px;overflow:hidden}
+.mini{background:#fff;color:#12212c;border-radius:16px;padding:10px;box-shadow:0 10px 22px #0005;transform:perspective(500px) rotateX(2deg)}
+.mini .emo{font-size:34px;background:#f1f5f9;border-radius:12px;text-align:center;padding:12px 0}
+.mini b{display:block;font-size:13px;margin:8px 0 2px}.mini span{color:#0f766e;font-weight:800;font-size:13px}
+.float{position:absolute;background:#fff;color:#0f2a33;border-radius:14px;padding:9px 12px;font-weight:800;font-size:13px;box-shadow:0 16px 34px #0009;animation:up 3.4s ease-in-out infinite;z-index:6}
+.f1{top:16%;left:-4%}.f2{bottom:18%;right:-3%;animation-delay:1.2s;color:#047857}
+@keyframes up{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+/* store */
+#store{display:none;margin-top:26px}
+.storebar{border-radius:24px;padding:26px;color:#fff;position:relative;overflow:hidden}
+.storebar h2{font-size:clamp(28px,5vw,44px)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.tools input{flex:2;min-width:180px}.tools select{flex:1;min-width:140px}
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{background:linear-gradient(165deg,#122a3c,#0b1a27);border:1px solid var(--line);border-radius:20px;padding:16px;transform-style:preserve-3d;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:perspective(700px) rotateX(4deg) rotateY(-4deg) translateY(-5px);box-shadow:0 24px 44px #000a}
+.card .emo{font-size:56px;text-align:center;background:radial-gradient(circle at 50% 30%,#ffffff2a,#ffffff08);border-radius:16px;padding:24px 0}
+.card h3{margin:12px 0 4px;font-size:17px}.card p{color:var(--mut);font-size:13px;line-height:1.45;min-height:36px}
+.price{display:flex;align-items:center;gap:8px;margin:10px 0}.price b{font-size:20px}.price s{color:var(--mut)}.off{color:#34d399;font-weight:800;font-size:13px}
+.add{width:100%;border:0;border-radius:12px;padding:12px;font-weight:800;color:#fff;background:linear-gradient(90deg,var(--acc),#0d9488)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;text-align:center}
+.plan.hot{border-color:var(--acc2);transform:perspective(700px) rotateX(2deg) scale(1.02);box-shadow:0 20px 44px #0009}
+.plan b{font-size:28px}.plan small{color:var(--mut);display:block;margin:6px 0}
+.tag{display:inline-block;background:var(--acc2);color:#201300;font-weight:900;font-size:12px;border-radius:999px;padding:4px 10px;margin-bottom:8px}
+footer{color:var(--mut);text-align:center;padding:26px;font-size:13px;line-height:1.6}
+.cartbtn{position:fixed;right:16px;bottom:16px;z-index:50;border:0;border-radius:999px;padding:15px 20px;font-weight:900;background:linear-gradient(90deg,#f59e0b,#f97316);color:#fff;box-shadow:0 16px 36px #000a;display:none}
+.drawer{position:fixed;inset:0;background:#000a;z-index:60;display:none;align-items:flex-end;justify-content:center}
+.sheet{background:#0d1f2e;width:min(560px,100%);max-height:86vh;overflow:auto;border-radius:24px 24px 0 0;padding:22px}
+.lineitem{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.qty button{width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:#132b3d;color:#fff}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(20px);background:#ecfdf5;color:#065f46;font-weight:800;padding:12px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.3s;z-index:70;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.plans{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.themes{grid-template-columns:repeat(2,1fr)}.f1{left:0}.f2{right:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo">Hex<b>Bytes</b> Demo Store</div><div class="pill">Client ko dikhao • Order lo</div></header>
+
+<section class="hero">
+<div>
+<h1>Client ki dukaan,<br><span>1 minute me ready.</span></h1>
+<p class="sub">Naam + category daalo — 3D demo store ban jayega. Link copy karke WhatsApp par bhej do, client apni dukaan pehle hi dekh lega.</p>
+<div class="panel">
+<div class="grid2">
+<div class="field"><label>Business ka naam *</label><input id="biz" placeholder="Sharma Fashion" maxlength="40"></div>
+<div class="field"><label>Category</label><select id="cat"></select></div>
+<div class="field"><label>City</label><input id="city" placeholder="Delhi" maxlength="30"></div>
+<div class="field"><label>WhatsApp number (order ke liye)</label><input id="wa" inputmode="tel" placeholder="9876543210" maxlength="15"></div>
+</div>
+<label>Theme chuno</label>
+<div class="themes" id="themes"></div>
+<div style="height:14px"></div>
+<button class="btn" id="gen">🚀 Demo Store Banao</button>
+<div class="row" style="margin-top:10px">
+<button class="btn alt" id="copy">🔗 Link Copy Karo</button>
+<button class="btn alt" id="share">💬 WhatsApp Bhejo</button>
+</div>
+<p class="note">Demo hai — product/price sample hain. Asli store me client ke apne product, payment aur domain lagega.</p>
+</div>
+</div>
+<div class="stage" aria-hidden="true">
+<div style="position:relative">
+<div class="phone"><div class="notch"></div><div class="screen">
+<div class="storehead" id="phead"><small id="pcity">Delhi • Online Store</small><h2 id="pname">Sharma Fashion</h2><small>⭐ 4.8 • Free delivery ₹499+</small></div>
+<div class="searchbar">🔍 Product search karo…</div>
+<div class="minigrid" id="mini"></div>
+</div></div>
+<div class="float f1">🛒 Naya order!</div><div class="float f2">💸 UPI Payment ✓</div>
+</div></div>
+</section>
+
+<section id="store">
+<div class="storebar" id="storebar"><small id="scity"></small><h2 id="sname"></h2><p id="stag"></p></div>
+<div class="tools">
+<input id="q" placeholder="🔍 Product search karo…">
+<select id="sort"><option value="">Sort: Popular</option><option value="low">Price: Kam → Zyada</option><option value="high">Price: Zyada → Kam</option></select>
+</div>
+<div class="products" id="products"></div>
+
+<div class="panel" style="margin-top:22px">
+<h3 style="margin-bottom:12px">➕ Apna product add karo</h3>
+<div class="grid2">
+<div class="field"><label>Product naam</label><input id="np" placeholder="Product naam" maxlength="50"></div>
+<div class="field"><label>Price ₹</label><input id="nprice" inputmode="numeric" placeholder="499"></div>
+</div>
+<button class="btn alt" id="addp">Product Add Karo</button>
+</div>
+
+<h2 style="margin-top:30px;text-align:center">Ye dukaan asli karni hai?</h2>
+<div class="plans">
+<div class="plan"><h3>Basic</h3><b>₹999</b><small>/month • 50 products</small><small>Custom domain • Payments • Dashboard</small></div>
+<div class="plan hot"><span class="tag">MOST POPULAR</span><h3>Starter</h3><b>₹1,599</b><small>/month • 150 products</small><small>Custom domain • Payments • 24/7 support</small></div>
+<div class="plan"><h3>Growth</h3><b>₹2,000</b><small>/month • 250 products</small><small>Custom domain • Payments • 24/7 support</small></div>
+</div>
+</section>
+<footer>HexBytes Ecommerce • Demo Store Generator<br>Plan price live site par confirm karein: ecommerce.hexbytes.in</footer>
+</div>
+
+<button class="cartbtn" id="cartbtn">🛒 Cart (0)</button>
+<div class="drawer" id="drawer"><div class="sheet">
+<h2>🛒 Tumhari Cart</h2><div id="items"></div>
+<div class="lineitem"><b>Total</b><b id="total">₹0</b></div>
+<div style="height:14px"></div>
+<button class="btn" id="order">💬 WhatsApp Par Order Karo</button>
+<div style="height:10px"></div>
+<button class="btn alt" id="close">Band Karo</button>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const CATS={
+fashion:{label:"👗 Fashion / Kapde",tag:"Naya style, har din.",items:[["Cotton Kurti","👗",799,"Roz ke liye soft cotton"],["Men T-Shirt","👕",499,"Premium fit, 5 rang"],["Saree Collection","🥻",1499,"Festive special design"],["Denim Jeans","👖",1199,"Stretch comfort fit"],["Summer Dress","👚",999,"Halki aur stylish"],["Hoodie","🧥",1299,"Winter warm fleece"]]},
+electronics:{label:"📱 Electronics",tag:"Latest gadget, sahi daam.",items:[["Wireless Earbuds","🎧",1299,"40 ghante battery"],["Smart Watch","⌚",1999,"Call + fitness track"],["Bluetooth Speaker","🔊",999,"Deep bass sound"],["Fast Charger 65W","🔌",599,"30 min me 60% charge"],["Power Bank 20000mAh","🔋",1499,"3 device ek saath"],["LED Bulb Pack","💡",399,"Bijli bachaye, tez roshni"]]},
+kirana:{label:"🛒 Kirana / Grocery",tag:"Ghar ka saaman, ghar tak.",items:[["Atta 10kg","🌾",449,"Chakki fresh"],["Basmati Rice 5kg","🍚",549,"Lamba daana, khushboo"],["Toor Dal 1kg","🫘",159,"Protein bharpoor"],["Mustard Oil 1L","🛢️",199,"Kachi ghani"],["Masala Combo","🧂",299,"5 masale ek pack me"],["Sugar 5kg","🍬",225,"Saaf aur meethi"]]},
+jewellery:{label:"💍 Jewellery",tag:"Chamak jo sab dekhein.",items:[["Gold Plated Necklace","📿",2499,"Shaadi special"],["Jhumka Earrings","✨",799,"Traditional design"],["Silver Anklet","🦶",1199,"925 silver"],["Bangle Set","⭕",999,"12 piece set"],["Ring Collection","💍",1499,"Adjustable size"],["Mangalsutra","🖤",1799,"Daily wear design"]]},
+shoes:{label:"👟 Shoes",tag:"Har kadam style ke saath.",items:[["Running Shoes","👟",1799,"Halke, soft sole"],["Sneakers White","🤍",1499,"Har outfit ke saath"],["Sandals","🩴",699,"Roz ka comfort"],["Formal Shoes","👞",1999,"Office look"],["Sports Sandal","🏃",899,"Mazboot grip"],["Kids Shoes","🧒",799,"Light wale sole"]]},
+beauty:{label:"💄 Beauty / Cosmetics",tag:"Glow jo dikhe.",items:[["Matte Lipstick","💄",399,"12 ghante stay"],["Face Serum","🧴",599,"Vitamin C glow"],["Hair Oil","💆",349,"Baalo ke liye poshan"],["Foundation","🎨",549,"Natural finish"],["Perfume 100ml","🌸",899,"Poora din khushboo"],["Face Wash","🫧",249,"Gentle safai"]]},
+furniture:{label:"🛋️ Furniture",tag:"Ghar ko do naya look.",items:[["3-Seater Sofa","🛋️",24999,"Premium fabric"],["Study Table","🪑",5999,"Mazboot lakdi"],["Double Bed","🛏️",18999,"Storage ke saath"],["Dining Set 4","🍽️",14999,"Poora parivaar"],["Bookshelf","📚",3999,"5 shelf design"],["Office Chair","💺",7499,"Back support"]]},
+food:{label:"🍔 Restaurant / Food",tag:"Garam, taaza, time par.",items:[["Paneer Butter Masala","🍛",279,"Creamy gravy"],["Veg Biryani","🍚",199,"Dum style"],["Masala Dosa","🥞",149,"Crispy, sambhar saath"],["Burger Combo","🍔",249,"Fries + drink"],["Cold Coffee","🧋",129,"Thandi aur creamy"],["Family Thali","🍱",499,"4 logo ke liye"]]}
+};
+const THEMES=[
+{name:"Teal Luxe",a:"#0f766e",b:"#14b8a6"},
+{name:"Royal Purple",a:"#6d28d9",b:"#a855f7"},
+{name:"Sunset",a:"#c2410c",b:"#f59e0b"},
+{name:"Midnight",a:"#1e3a8a",b:"#0ea5e9"}];
+let theme=0,custom=[],cart={};
+const $=id=>document.getElementById(id);
+const inr=n=>"₹"+Number(n).toLocaleString("en-IN");
+$("cat").innerHTML=Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v.label}</option>`).join("");
+$("themes").innerHTML=THEMES.map((t,i)=>`<button class="theme${i==0?" on":""}" data-i="${i}"><i style="background:linear-gradient(90deg,${t.a},${t.b})"></i>${t.name}</button>`).join("");
+document.querySelectorAll(".theme").forEach(b=>b.onclick=()=>{theme=+b.dataset.i;document.querySelectorAll(".theme").forEach(x=>x.classList.toggle("on",x==b));preview();if($("store").style.display=="block")render();});
+function cfg(){return{biz:$("biz").value.trim()||"Meri Dukaan",cat:$("cat").value,city:$("city").value.trim()||"India",wa:$("wa").value.replace(/\D/g,""),theme,custom}}
+function products(){const base=CATS[cfg().cat].items.map((x,i)=>({id:"b"+i,name:x[0],emo:x[1],price:x[2],desc:x[3]}));return base.concat(custom)}
+function preview(){const c=cfg(),t=THEMES[c.theme];$("phead").style.background=`linear-gradient(135deg,${t.a},${t.b})`;$("pname").textContent=c.biz;$("pcity").textContent=c.city+" • Online Store";$("mini").innerHTML=products().slice(0,4).map(p=>`<div class="mini"><div class="emo">${p.emo}</div><b>${p.name}</b><span>${inr(p.price)}</span></div>`).join("")}
+function render(){const c=cfg(),t=THEMES[c.theme];$("store").style.display="block";$("cartbtn").style.display="block";
+$("storebar").style.background=`linear-gradient(135deg,${t.a},${t.b})`;$("sname").textContent=c.biz;$("scity").textContent="📍 "+c.city+" • ⭐ 4.8 rating";$("stag").textContent=CATS[c.cat].tag+" Order WhatsApp par, delivery ghar tak.";
+let list=products();const q=$("q").value.toLowerCase();if(q)list=list.filter(p=>p.name.toLowerCase().includes(q));
+if($("sort").value=="low")list=[...list].sort((a,b)=>a.price-b.price);if($("sort").value=="high")list=[...list].sort((a,b)=>b.price-a.price);
+$("products").innerHTML=list.length?list.map(p=>`<div class="card"><div class="emo">${p.emo}</div><h3>${p.name}</h3><p>${p.desc||"Quality product, sahi daam."}</p><div class="price"><b>${inr(p.price)}</b><s>${inr(Math.round(p.price*1.4))}</s><span class="off">29% OFF</span></div><button class="add" data-id="${p.id}">🛒 Cart Me Daalo</button></div>`).join(""):'<p style="color:var(--mut)">Koi product nahi mila. Search badal ke dekho.</p>';
+document.querySelectorAll(".add").forEach(b=>b.onclick=()=>{cart[b.dataset.id]=(cart[b.dataset.id]||0)+1;cartUI();toast("Cart me add ho gaya ✓")});}
+function cartUI(){const n=Object.values(cart).reduce((a,b)=>a+b,0);$("cartbtn").textContent=`🛒 Cart (${n})`;
+const ps=products();let total=0;$("items").innerHTML=Object.entries(cart).map(([id,q])=>{const p=ps.find(x=>x.id==id);if(!p)return"";total+=p.price*q;return`<div class="lineitem"><span>${p.emo} ${p.name}<br><small>${inr(p.price)}</small></span><span class="qty"><button data-m="${id}">−</button> ${q} <button data-p="${id}">+</button></span><b>${inr(p.price*q)}</b></div>`}).join("")||'<p style="color:var(--mut);padding:14px 0">Cart khaali hai.</p>';
+$("total").textContent=inr(total);
+document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{cart[b.dataset.p]++;cartUI()});
+document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{cart[b.dataset.m]--;if(cart[b.dataset.m]<=0)delete cart[b.dataset.m];cartUI()});}
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
+function link(){const c=cfg();const enc=btoa(unescape(encodeURIComponent(JSON.stringify(c))));return location.origin+location.pathname+"#store="+enc}
+$("gen").onclick=()=>{if(!$("biz").value.trim()){toast("Pehle business ka naam daalo");$("biz").focus();return}cart={};render();cartUI();preview();localStorage.setItem("demoStore",JSON.stringify(cfg()));$("store").scrollIntoView({behavior:"smooth"});toast("Demo store ready hai 🚀")};
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(link());toast("Link copy ho gaya ✓")}catch(e){prompt("Link copy karo:",link())}};
+$("share").onclick=()=>{const c=cfg();window.open("https://wa.me/?text="+encodeURIComponent(`Namaste! ${c.biz} ka demo online store dekho 👇\n${link()}`),"_blank")};
+$("addp").onclick=()=>{const n=$("np").value.trim(),p=parseInt($("nprice").value);if(!n||!p){toast("Product naam aur price daalo");return}custom.push({id:"c"+Date.now(),name:n,emo:"🛍️",price:p,desc:"Client ka apna product."});$("np").value="";$("nprice").value="";render();preview();toast("Product add ho gaya ✓")};
+$("q").oninput=render;$("sort").onchange=render;
+["biz","city"].forEach(id=>$(id).oninput=preview);$("cat").onchange=()=>{custom=[];cart={};preview();if($("store").style.display=="block"){render();cartUI()}};
+$("cartbtn").onclick=()=>{$("drawer").style.display="flex";cartUI()};
+$("close").onclick=()=>$("drawer").style.display="none";
+$("drawer").onclick=e=>{if(e.target.id=="drawer")$("drawer").style.display="none"};
+$("order").onclick=()=>{const c=cfg(),ps=products();const lines=Object.entries(cart).map(([id,q])=>{const p=ps.find(x=>x.id==id);return p?`• ${p.name} x${q} = ${inr(p.price*q)}`:""}).filter(Boolean);
+if(!lines.length){toast("Cart khaali hai");return}
+const total=Object.entries(cart).reduce((s,[id,q])=>{const p=ps.find(x=>x.id==id);return s+(p?p.price*q:0)},0);
+const num=c.wa?(c.wa.length==10?"91"+c.wa:c.wa):"";
+window.open(`https://wa.me/${num}?text=`+encodeURIComponent(`Namaste ${c.biz}! Mujhe order karna hai:\n${lines.join("\n")}\nTotal: ${inr(total)}` ),"_blank")};
+/* load from shared link or saved */
+(function(){try{let c=null;if(location.hash.startsWith("#store="))c=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(7)))));
+else c=JSON.parse(localStorage.getItem("demoStore")||"null");
+if(c){$("biz").value=c.biz||"";$("cat").value=c.cat||"fashion";$("city").value=c.city||"";$("wa").value=c.wa||"";theme=c.theme||0;custom=c.custom||[];
+document.querySelectorAll(".theme").forEach((x,i)=>x.classList.toggle("on",i==theme));
+if(location.hash.startsWith("#store=")){render();cartUI()}}}catch(e){}
+preview()})();
+</script>
+</body>
+</html>
