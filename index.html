@@ -1,102 +1,145 @@
 <!doctype html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Demo Store Generator — Client ki Dukaan, 1 Minute Me</title>
-<meta name="description" content="Client ka naam aur category daalo, 3D demo online store ready — link WhatsApp par bhejo.">
+<title>HexBytes Ecommerce — Demo Store Generator | 1 Click Online Store</title>
+<meta name="description" content="1 click me client ki online dukaan ready. Naam daalo, demo store banao, WhatsApp par link bhejo.">
+<link rel="preconnect" href="https://images.unsplash.com">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#071018;--card:#0e1c28;--line:#1d3648;--txt:#eef7fa;--mut:#9db8c4;--acc:#14b8a6;--acc2:#f59e0b;--r:18px}
-body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#134e4a55,transparent),radial-gradient(700px 400px at 0 10%,#7c2d1255,transparent),var(--bg);color:var(--txt);overflow-x:hidden}
-a{color:inherit}button{font:inherit;cursor:pointer}
-.wrap{max-width:1180px;margin:auto;padding:18px}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0}
-.logo{font-weight:900;font-size:20px}.logo b{color:var(--acc)}
-.pill{border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--mut);font-size:13px}
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:center;padding:26px 0 10px}
-h1{font-size:clamp(34px,6vw,62px);line-height:1.02;letter-spacing:-.5px}
-h1 span{background:linear-gradient(90deg,var(--acc),#5eead4,var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:var(--mut);font-size:17px;margin:14px 0 20px;line-height:1.55}
-.panel{background:linear-gradient(160deg,#102636,#0a1824);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 24px 60px #0008}
+:root{--teal:#0d9488;--teal2:#0f766e;--navy:#0b2530;--mut:#5b7280;--bg:#f4faf7;--line:#dcebe4;--amber:#f59e0b;--r:18px}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--navy);overflow-x:hidden}
+button{font:inherit;cursor:pointer}a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+/* header */
+header{position:sticky;top:0;z-index:40;background:#fffffff2;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hbar{max-width:1200px;margin:auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;letter-spacing:-.3px}
+.logo .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--teal),#14b8a6);color:#fff;display:grid;place-items:center;font-size:19px;box-shadow:0 8px 18px #0d948855}
+.logo b{color:var(--teal)}.logo small{display:block;font-size:11px;color:var(--mut);font-weight:700;letter-spacing:1.6px}
+nav{display:flex;gap:22px;font-weight:700;font-size:14px;color:#33505e}
+nav a:hover{color:var(--teal)}
+.talk{background:var(--navy);color:#fff;border:0;border-radius:999px;padding:11px 20px;font-weight:800}
+@media(max-width:760px){nav{display:none}}
+/* hero */
+.hero{max-width:1200px;margin:auto;padding:44px 18px 10px;display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center}
+.badge{display:inline-flex;gap:8px;align-items:center;background:#e6f6f1;color:var(--teal2);font-weight:800;font-size:13px;border:1px solid #bfe8dc;padding:7px 13px;border-radius:999px}
+h1{font-size:clamp(36px,5.6vw,60px);line-height:1.04;letter-spacing:-1.2px;margin:16px 0 14px}
+h1 span{background:linear-gradient(90deg,var(--teal),#14b8a6,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);font-size:17px;line-height:1.6;max-width:540px}
+.ticks{display:flex;gap:16px;flex-wrap:wrap;margin:18px 0 4px;font-weight:700;font-size:14px}
+.ticks i{color:var(--teal);font-style:normal}
+.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 24px 55px #0b253014;margin-top:22px}
+.panel h3{font-size:17px;margin-bottom:14px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-label{font-size:13px;color:var(--mut);display:block;margin:0 0 6px}
-input,select{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#08141f;color:var(--txt);font-size:16px}
+label{font-size:12.5px;font-weight:700;color:var(--mut);display:block;margin:0 0 6px}
+input,select{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fbfefd;color:var(--navy);font-size:16px;outline:none}
+input:focus,select:focus{border-color:var(--teal);box-shadow:0 0 0 3px #0d948822}
 .field{margin-bottom:12px}
-.themes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.theme{border:2px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;background:#08141f;color:var(--txt);font-size:12px}
-.theme i{display:block;height:26px;border-radius:8px;margin-bottom:6px}
-.theme.on{border-color:var(--acc);box-shadow:0 0 0 3px #14b8a633}
-.btn{border:0;border-radius:14px;padding:15px 18px;font-weight:800;font-size:16px;background:linear-gradient(90deg,var(--acc),#0d9488);color:#fff;width:100%;box-shadow:0 12px 28px #14b8a644;transition:transform .15s}
+.themes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.theme{border:2px solid var(--line);border-radius:14px;padding:8px 4px;text-align:center;background:#fff;font-size:11.5px;font-weight:800;color:#33505e}
+.theme i{display:block;height:30px;border-radius:9px;margin-bottom:6px}
+.theme.on{border-color:var(--teal);box-shadow:0 0 0 3px #0d948822;color:var(--teal2)}
+.btn{border:0;border-radius:14px;padding:16px 18px;font-weight:900;font-size:16.5px;background:linear-gradient(90deg,var(--teal),#14b8a6);color:#fff;width:100%;box-shadow:0 14px 30px #0d94884d;transition:transform .15s}
 .btn:active{transform:scale(.98)}
-.btn.alt{background:#132b3d;box-shadow:none;border:1px solid var(--line)}
-.row{display:flex;gap:10px}.row>*{flex:1}
-.note{font-size:13px;color:var(--mut);margin-top:10px;line-height:1.5}
-/* 3D phone */
-.stage{perspective:1200px;display:flex;justify-content:center;padding:10px 0}
-.phone{width:min(340px,88vw);aspect-ratio:9/18.5;background:#0b1620;border:10px solid #1b2b38;border-radius:42px;overflow:hidden;transform:rotateY(-14deg) rotateX(4deg);box-shadow:34px 44px 80px #000c,-8px 0 0 #2b4356;transition:transform .5s;position:relative}
-.phone:hover{transform:rotateY(-4deg) rotateX(1deg)}
-.notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:96px;height:20px;background:#1b2b38;border-radius:999px;z-index:5}
-.screen{height:100%;overflow:hidden;display:flex;flex-direction:column}
-.storehead{padding:38px 16px 14px;color:#fff}
-.storehead small{opacity:.85}.storehead h2{font-size:24px;line-height:1.15;margin:2px 0}
-.searchbar{margin:0 14px;background:#ffffff22;border:1px solid #ffffff33;border-radius:12px;padding:10px 12px;font-size:13px;color:#e8f6f8}
-.minigrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px;overflow:hidden}
-.mini{background:#fff;color:#12212c;border-radius:16px;padding:10px;box-shadow:0 10px 22px #0005;transform:perspective(500px) rotateX(2deg)}
-.mini .emo{font-size:34px;background:#f1f5f9;border-radius:12px;text-align:center;padding:12px 0}
-.mini b{display:block;font-size:13px;margin:8px 0 2px}.mini span{color:#0f766e;font-weight:800;font-size:13px}
-.float{position:absolute;background:#fff;color:#0f2a33;border-radius:14px;padding:9px 12px;font-weight:800;font-size:13px;box-shadow:0 16px 34px #0009;animation:up 3.4s ease-in-out infinite;z-index:6}
-.f1{top:16%;left:-4%}.f2{bottom:18%;right:-3%;animation-delay:1.2s;color:#047857}
-@keyframes up{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+.btn.alt{background:#eef7f3;color:var(--teal2);box-shadow:none;border:1.5px solid #cde9df;font-size:14.5px;padding:13px 10px}
+.row{display:flex;gap:10px;margin-top:10px}.row>*{flex:1}
+.note{font-size:12.5px;color:var(--mut);margin-top:11px;line-height:1.55;text-align:center}
+/* phone preview */
+.stage{perspective:1300px;display:flex;justify-content:center;position:relative;padding:6px 0 18px}
+.phone{width:min(330px,86vw);aspect-ratio:9/18.2;background:#fff;border:11px solid #10242f;border-radius:44px;overflow:hidden;transform:rotateY(-13deg) rotateX(3deg);box-shadow:36px 46px 80px #0b253045;transition:transform .5s;position:relative}
+.phone:hover{transform:rotateY(-3deg) rotateX(1deg)}
+.notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:92px;height:19px;background:#10242f;border-radius:999px;z-index:5}
+.screen{height:100%;overflow:hidden;display:flex;flex-direction:column;background:#f7fbf9}
+.phead{padding:40px 16px 16px;color:#fff}
+.phead small{opacity:.88;font-weight:700;font-size:12px}.phead h2{font-size:24px;line-height:1.15;margin:3px 0}
+.psearch{margin:12px 14px 0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:13px;color:var(--mut);box-shadow:0 6px 16px #0b25300d}
+.minigrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 14px}
+.mini{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 22px #0b253014;border:1px solid #eef4f1}
+.mini .imgw{height:78px;background:linear-gradient(135deg,#e6f6f1,#cde9df);display:grid;place-items:center;font-size:30px;position:relative;overflow:hidden}.mini img{position:absolute;inset:0;height:100%;width:100%;object-fit:cover}
+.mini div{padding:8px 10px 10px}.mini b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini span{color:var(--teal2);font-weight:900;font-size:13px}
+.float{position:absolute;background:#fff;border-radius:14px;padding:10px 13px;font-weight:900;font-size:13px;box-shadow:0 18px 36px #0b25302e;animation:up 3.6s ease-in-out infinite;z-index:6;border:1px solid #eef4f1}
+.f1{top:34%;left:-7%}.f2{bottom:9%;right:-5%;animation-delay:1.3s;color:var(--teal2)}
+@keyframes up{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-11px) rotate(2deg)}}
+/* strip */
+.strip{max-width:1200px;margin:26px auto 0;padding:0 18px}
+.stripin{background:var(--navy);color:#fff;border-radius:22px;padding:22px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center}
+.stripin b{display:block;font-size:16px;margin-bottom:3px}.stripin span{color:#a9c6cf;font-size:13px}
+.stripin .ic{font-size:24px;margin-bottom:7px}
 /* store */
-#store{display:none;margin-top:26px}
-.storebar{border-radius:24px;padding:26px;color:#fff;position:relative;overflow:hidden}
-.storebar h2{font-size:clamp(28px,5vw,44px)}
-.tools{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
-.tools input{flex:2;min-width:180px}.tools select{flex:1;min-width:140px}
-.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
-.card{background:linear-gradient(165deg,#122a3c,#0b1a27);border:1px solid var(--line);border-radius:20px;padding:16px;transform-style:preserve-3d;transition:transform .25s,box-shadow .25s}
-.card:hover{transform:perspective(700px) rotateX(4deg) rotateY(-4deg) translateY(-5px);box-shadow:0 24px 44px #000a}
-.card .emo{font-size:56px;text-align:center;background:radial-gradient(circle at 50% 30%,#ffffff2a,#ffffff08);border-radius:16px;padding:24px 0}
-.card h3{margin:12px 0 4px;font-size:17px}.card p{color:var(--mut);font-size:13px;line-height:1.45;min-height:36px}
-.price{display:flex;align-items:center;gap:8px;margin:10px 0}.price b{font-size:20px}.price s{color:var(--mut)}.off{color:#34d399;font-weight:800;font-size:13px}
-.add{width:100%;border:0;border-radius:12px;padding:12px;font-weight:800;color:#fff;background:linear-gradient(90deg,var(--acc),#0d9488)}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0}
-.plan{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;text-align:center}
-.plan.hot{border-color:var(--acc2);transform:perspective(700px) rotateX(2deg) scale(1.02);box-shadow:0 20px 44px #0009}
-.plan b{font-size:28px}.plan small{color:var(--mut);display:block;margin:6px 0}
-.tag{display:inline-block;background:var(--acc2);color:#201300;font-weight:900;font-size:12px;border-radius:999px;padding:4px 10px;margin-bottom:8px}
-footer{color:var(--mut);text-align:center;padding:26px;font-size:13px;line-height:1.6}
-.cartbtn{position:fixed;right:16px;bottom:16px;z-index:50;border:0;border-radius:999px;padding:15px 20px;font-weight:900;background:linear-gradient(90deg,#f59e0b,#f97316);color:#fff;box-shadow:0 16px 36px #000a;display:none}
-.drawer{position:fixed;inset:0;background:#000a;z-index:60;display:none;align-items:flex-end;justify-content:center}
-.sheet{background:#0d1f2e;width:min(560px,100%);max-height:86vh;overflow:auto;border-radius:24px 24px 0 0;padding:22px}
-.lineitem{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
-.qty button{width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:#132b3d;color:#fff}
-.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(20px);background:#ecfdf5;color:#065f46;font-weight:800;padding:12px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.3s;z-index:70;max-width:92vw;text-align:center}
+.wrap{max-width:1200px;margin:auto;padding:0 18px}
+#store{margin-top:38px}
+.sectag{text-align:center;color:var(--teal);font-weight:900;letter-spacing:2.5px;font-size:12.5px}
+.sech{text-align:center;font-size:clamp(27px,4vw,40px);letter-spacing:-.8px;margin:8px 0 6px}
+.secsub{text-align:center;color:var(--mut);margin-bottom:24px}
+.storebar{border-radius:26px;padding:34px 30px;color:#fff;position:relative;overflow:hidden;box-shadow:0 26px 55px #0b25302b}
+.storebar:after{content:"";position:absolute;right:-70px;top:-70px;width:260px;height:260px;border-radius:50%;background:#ffffff22}
+.storebar h2{font-size:clamp(30px,5vw,48px);letter-spacing:-1px;position:relative;z-index:1}
+.storebar p{opacity:.93;margin-top:6px;position:relative;z-index:1;font-size:16px}
+.storebar small{font-weight:800;letter-spacing:1.4px;position:relative;z-index:1}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 16px}
+.tools input{flex:2;min-width:190px;background:#fff}.tools select{flex:1;min-width:150px;background:#fff}
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:18px}
+.card{background:#fff;border:1px solid #e7f0ec;border-radius:20px;overflow:hidden;box-shadow:0 12px 28px #0b25300f;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-6px);box-shadow:0 26px 48px #0b25301f}
+.card .imgw{position:relative;height:172px;background:linear-gradient(135deg,#e6f6f1,#cde9df);display:grid;place-items:center;font-size:52px;overflow:hidden}.card img{position:absolute;inset:0;height:100%;width:100%;object-fit:cover}
+.offtag{position:absolute;top:12px;left:12px;background:#16a34a;color:#fff;font-weight:900;font-size:12px;padding:5px 10px;border-radius:999px}
+.card .body{padding:15px 16px 17px}
+.card h3{font-size:16.5px}.card p{color:var(--mut);font-size:13px;line-height:1.5;margin:5px 0 9px;min-height:38px}
+.rate{color:#f59e0b;font-size:13px;font-weight:800}.rate span{color:var(--mut);font-weight:600}
+.price{display:flex;align-items:baseline;gap:8px;margin:8px 0 13px}.price b{font-size:21px}.price s{color:var(--mut);font-size:14px}
+.add{width:100%;border:0;border-radius:12px;padding:13px;font-weight:900;color:#fff;background:linear-gradient(90deg,var(--teal),#14b8a6);font-size:15px}
+.add:active{transform:scale(.98)}
+.addpanel{background:#fff;border:1.5px dashed #bfe0d4;border-radius:22px;padding:22px;margin-top:24px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:8px 0 10px;align-items:stretch}
+.plan{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:26px 22px;text-align:center;box-shadow:0 14px 32px #0b25300d}
+.plan.hot{background:linear-gradient(165deg,var(--teal2),#0b3b36);color:#fff;border:0;transform:scale(1.03);box-shadow:0 28px 55px #0f766e45}
+.plan h3{font-size:18px}.plan .amt{font-size:38px;font-weight:900;letter-spacing:-1px;margin:10px 0 2px}
+.plan small{color:var(--mut);display:block;line-height:1.65;font-size:13.5px}
+.plan.hot small{color:#c9ece4}
+.tag{display:inline-block;background:var(--amber);color:#2a1a00;font-weight:900;font-size:11.5px;letter-spacing:1px;border-radius:999px;padding:5px 12px;margin-bottom:10px}
+.plan .btn{margin-top:18px;padding:13px;font-size:15px}
+.plan.hot .btn{background:#fff;color:var(--teal2);box-shadow:none}
+footer{background:var(--navy);color:#a9c6cf;text-align:center;padding:34px 18px;margin-top:48px;font-size:13.5px;line-height:1.7}
+footer b{color:#fff}
+.cartbtn{position:fixed;right:16px;bottom:16px;z-index:50;border:0;border-radius:999px;padding:16px 22px;font-weight:900;font-size:15.5px;background:linear-gradient(90deg,#f59e0b,#f97316);color:#fff;box-shadow:0 18px 38px #f9731655}
+.drawer{position:fixed;inset:0;background:#0b253099;z-index:60;display:none;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;width:min(560px,100%);max-height:88vh;overflow:auto;border-radius:26px 26px 0 0;padding:24px}
+.lineitem{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.qty button{width:31px;height:31px;border-radius:9px;border:1.5px solid var(--line);background:#f4faf7;font-weight:900}
+.toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;font-weight:800;padding:13px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.3s;z-index:70;max-width:92vw;text-align:center;box-shadow:0 16px 36px #0b25304d}
 .toast.show{opacity:1;transform:translateX(-50%)}
-@media(max-width:820px){.hero{grid-template-columns:1fr}.plans{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.themes{grid-template-columns:repeat(2,1fr)}.f1{left:0}.f2{right:0}}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:28px}.plans{grid-template-columns:1fr}.plan.hot{transform:none}.stripin{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.themes{grid-template-columns:repeat(2,1fr)}.f1{left:0}.f2{right:0}.products{grid-template-columns:1fr 1fr;gap:12px}.card img{height:118px}.card p{display:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header><div class="logo">Hex<b>Bytes</b> Demo Store</div><div class="pill">Client ko dikhao • Order lo</div></header>
+<header><div class="hbar">
+<a class="logo" href="#"><span class="mark">⬢</span><span>Hex<b>Bytes</b><small>ECOMMERCE</small></span></a>
+<nav><a href="#store">Demo Store</a><a href="#plans">Plans</a><a href="https://ecommerce.hexbytes.in/" target="_blank" rel="noopener">Live Platform</a></nav>
+<button class="talk" id="talk">Let's Talk</button>
+</div></header>
 
 <section class="hero">
 <div>
-<h1>Client ki dukaan,<br><span>1 minute me ready.</span></h1>
-<p class="sub">Naam + category daalo — 3D demo store ban jayega. Link copy karke WhatsApp par bhej do, client apni dukaan pehle hi dekh lega.</p>
+<span class="badge">⚡ 1 Click Website — Ready UI</span>
+<h1>Ab Poora India<br><span>Bechega Online</span></h1>
+<p class="sub">Client ka naam daalo, <b>ek click</b> me uski poori online dukaan ready — products, cart, WhatsApp order sab ke saath. Link copy karke bhej do.</p>
+<div class="ticks"><span><i>✓</i> 1 minute setup</span><span><i>✓</i> UPI / Cards payment</span><span><i>✓</i> Apna domain</span><span><i>✓</i> 24/7 support</span></div>
 <div class="panel">
+<h3>🏪 Client ki dukaan banao</h3>
 <div class="grid2">
-<div class="field"><label>Business ka naam *</label><input id="biz" placeholder="Sharma Fashion" maxlength="40"></div>
+<div class="field"><label>Business ka naam *</label><input id="biz" placeholder="Sharma Fashion" maxlength="40" value="Sharma Fashion"></div>
 <div class="field"><label>Category</label><select id="cat"></select></div>
-<div class="field"><label>City</label><input id="city" placeholder="Delhi" maxlength="30"></div>
+<div class="field"><label>City</label><input id="city" placeholder="Delhi" maxlength="30" value="Delhi"></div>
 <div class="field"><label>WhatsApp number (order ke liye)</label><input id="wa" inputmode="tel" placeholder="9876543210" maxlength="15"></div>
 </div>
-<label>Theme chuno</label>
+<label>Theme chuno — 1 click me poora look badlega</label>
 <div class="themes" id="themes"></div>
-<div style="height:14px"></div>
-<button class="btn" id="gen">🚀 Demo Store Banao</button>
-<div class="row" style="margin-top:10px">
+<button class="btn" id="gen">⚡ 1 Click — Website Ready Karo</button>
+<div class="row">
 <button class="btn alt" id="copy">🔗 Link Copy Karo</button>
 <button class="btn alt" id="share">💬 WhatsApp Bhejo</button>
 </div>
@@ -106,15 +149,26 @@ footer{color:var(--mut);text-align:center;padding:26px;font-size:13px;line-heigh
 <div class="stage" aria-hidden="true">
 <div style="position:relative">
 <div class="phone"><div class="notch"></div><div class="screen">
-<div class="storehead" id="phead"><small id="pcity">Delhi • Online Store</small><h2 id="pname">Sharma Fashion</h2><small>⭐ 4.8 • Free delivery ₹499+</small></div>
-<div class="searchbar">🔍 Product search karo…</div>
+<div class="phead" id="phead"><small id="pcity">Delhi • Online Store</small><h2 id="pname">Sharma Fashion</h2><small>★ 4.8 rating • Free delivery ₹499+</small></div>
+<div class="psearch">🔍 Product search karo…</div>
 <div class="minigrid" id="mini"></div>
 </div></div>
-<div class="float f1">🛒 Naya order!</div><div class="float f2">💸 UPI Payment ✓</div>
+<div class="float f1">🛒 Naya order aaya!</div><div class="float f2">✓ UPI Payment mil gaya</div>
 </div></div>
 </section>
 
+<div class="strip"><div class="stripin">
+<div><div class="ic">⚡</div><b>Lightning Fast</b><span>1 click me store ready</span></div>
+<div><div class="ic">💳</div><b>Instant Payments</b><span>UPI, Cards, Netbanking</span></div>
+<div><div class="ic">💬</div><b>WhatsApp Orders</b><span>Order seedha chat par</span></div>
+<div><div class="ic">🛡️</div><b>24/7 Support</b><span>HexBytes team saath hai</span></div>
+</div></div>
+
+<main class="wrap">
 <section id="store">
+<p class="sectag">LIVE DEMO</p>
+<h2 class="sech">Client ki dukaan — <span style="color:var(--teal)">aisi dikhegi</span></h2>
+<p class="secsub">Neeche real store UI hai. Cart me daalo, order karke dekho — sab chalta hai.</p>
 <div class="storebar" id="storebar"><small id="scity"></small><h2 id="sname"></h2><p id="stag"></p></div>
 <div class="tools">
 <input id="q" placeholder="🔍 Product search karo…">
@@ -122,24 +176,29 @@ footer{color:var(--mut);text-align:center;padding:26px;font-size:13px;line-heigh
 </div>
 <div class="products" id="products"></div>
 
-<div class="panel" style="margin-top:22px">
-<h3 style="margin-bottom:12px">➕ Apna product add karo</h3>
+<div class="addpanel">
+<h3 style="margin-bottom:13px">➕ Client ka apna product add karo</h3>
 <div class="grid2">
 <div class="field"><label>Product naam</label><input id="np" placeholder="Product naam" maxlength="50"></div>
 <div class="field"><label>Price ₹</label><input id="nprice" inputmode="numeric" placeholder="499"></div>
 </div>
-<button class="btn alt" id="addp">Product Add Karo</button>
-</div>
-
-<h2 style="margin-top:30px;text-align:center">Ye dukaan asli karni hai?</h2>
-<div class="plans">
-<div class="plan"><h3>Basic</h3><b>₹999</b><small>/month • 50 products</small><small>Custom domain • Payments • Dashboard</small></div>
-<div class="plan hot"><span class="tag">MOST POPULAR</span><h3>Starter</h3><b>₹1,599</b><small>/month • 150 products</small><small>Custom domain • Payments • 24/7 support</small></div>
-<div class="plan"><h3>Growth</h3><b>₹2,000</b><small>/month • 250 products</small><small>Custom domain • Payments • 24/7 support</small></div>
+<button class="btn alt" id="addp" style="width:auto;padding:13px 26px">Product Add Karo</button>
 </div>
 </section>
-<footer>HexBytes Ecommerce • Demo Store Generator<br>Plan price live site par confirm karein: ecommerce.hexbytes.in</footer>
+
+<section id="plans" style="margin-top:46px">
+<p class="sectag">SIMPLE, TRANSPARENT PRICING</p>
+<h2 class="sech">Ye dukaan asli karni hai?</h2>
+<p class="secsub">Koi hidden charge nahi. Plan chuno, WhatsApp par baat karo.</p>
+<div class="plans">
+<div class="plan"><h3>Basic</h3><div class="amt">₹999</div><small>per month • 50 products<br>Custom domain • Payments<br>Store dashboard • 1 theme</small><button class="btn alt planbtn" data-plan="Basic ₹999/month">Ye Plan Chahiye</button></div>
+<div class="plan hot"><span class="tag">★ MOST POPULAR</span><h3>Starter</h3><div class="amt">₹1,599</div><small>per month • 150 products<br>Custom domain • Payments<br>24/7 priority support • 1 theme</small><button class="btn planbtn" data-plan="Starter ₹1,599/month">Ye Plan Chahiye</button></div>
+<div class="plan"><h3>Growth</h3><div class="amt">₹2,000</div><small>per month • 250 products<br>Custom domain • Payments<br>24/7 priority support • 1 theme</small><button class="btn alt planbtn" data-plan="Growth ₹2,000/month">Ye Plan Chahiye</button></div>
 </div>
+</section>
+</main>
+
+<footer><b>HexBytes Ecommerce</b> • Demo Store Generator<br>Live price confirm karein: <a href="https://ecommerce.hexbytes.in/" target="_blank" rel="noopener" style="color:#5eead4;font-weight:800">ecommerce.hexbytes.in</a></footer>
 
 <button class="cartbtn" id="cartbtn">🛒 Cart (0)</button>
 <div class="drawer" id="drawer"><div class="sheet">
@@ -153,64 +212,131 @@ footer{color:var(--mut);text-align:center;padding:26px;font-size:13px;line-heigh
 <div class="toast" id="toast"></div>
 
 <script>
+const U=id=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=640&q=70`;
 const CATS={
-fashion:{label:"👗 Fashion / Kapde",tag:"Naya style, har din.",items:[["Cotton Kurti","👗",799,"Roz ke liye soft cotton"],["Men T-Shirt","👕",499,"Premium fit, 5 rang"],["Saree Collection","🥻",1499,"Festive special design"],["Denim Jeans","👖",1199,"Stretch comfort fit"],["Summer Dress","👚",999,"Halki aur stylish"],["Hoodie","🧥",1299,"Winter warm fleece"]]},
-electronics:{label:"📱 Electronics",tag:"Latest gadget, sahi daam.",items:[["Wireless Earbuds","🎧",1299,"40 ghante battery"],["Smart Watch","⌚",1999,"Call + fitness track"],["Bluetooth Speaker","🔊",999,"Deep bass sound"],["Fast Charger 65W","🔌",599,"30 min me 60% charge"],["Power Bank 20000mAh","🔋",1499,"3 device ek saath"],["LED Bulb Pack","💡",399,"Bijli bachaye, tez roshni"]]},
-kirana:{label:"🛒 Kirana / Grocery",tag:"Ghar ka saaman, ghar tak.",items:[["Atta 10kg","🌾",449,"Chakki fresh"],["Basmati Rice 5kg","🍚",549,"Lamba daana, khushboo"],["Toor Dal 1kg","🫘",159,"Protein bharpoor"],["Mustard Oil 1L","🛢️",199,"Kachi ghani"],["Masala Combo","🧂",299,"5 masale ek pack me"],["Sugar 5kg","🍬",225,"Saaf aur meethi"]]},
-jewellery:{label:"💍 Jewellery",tag:"Chamak jo sab dekhein.",items:[["Gold Plated Necklace","📿",2499,"Shaadi special"],["Jhumka Earrings","✨",799,"Traditional design"],["Silver Anklet","🦶",1199,"925 silver"],["Bangle Set","⭕",999,"12 piece set"],["Ring Collection","💍",1499,"Adjustable size"],["Mangalsutra","🖤",1799,"Daily wear design"]]},
-shoes:{label:"👟 Shoes",tag:"Har kadam style ke saath.",items:[["Running Shoes","👟",1799,"Halke, soft sole"],["Sneakers White","🤍",1499,"Har outfit ke saath"],["Sandals","🩴",699,"Roz ka comfort"],["Formal Shoes","👞",1999,"Office look"],["Sports Sandal","🏃",899,"Mazboot grip"],["Kids Shoes","🧒",799,"Light wale sole"]]},
-beauty:{label:"💄 Beauty / Cosmetics",tag:"Glow jo dikhe.",items:[["Matte Lipstick","💄",399,"12 ghante stay"],["Face Serum","🧴",599,"Vitamin C glow"],["Hair Oil","💆",349,"Baalo ke liye poshan"],["Foundation","🎨",549,"Natural finish"],["Perfume 100ml","🌸",899,"Poora din khushboo"],["Face Wash","🫧",249,"Gentle safai"]]},
-furniture:{label:"🛋️ Furniture",tag:"Ghar ko do naya look.",items:[["3-Seater Sofa","🛋️",24999,"Premium fabric"],["Study Table","🪑",5999,"Mazboot lakdi"],["Double Bed","🛏️",18999,"Storage ke saath"],["Dining Set 4","🍽️",14999,"Poora parivaar"],["Bookshelf","📚",3999,"5 shelf design"],["Office Chair","💺",7499,"Back support"]]},
-food:{label:"🍔 Restaurant / Food",tag:"Garam, taaza, time par.",items:[["Paneer Butter Masala","🍛",279,"Creamy gravy"],["Veg Biryani","🍚",199,"Dum style"],["Masala Dosa","🥞",149,"Crispy, sambhar saath"],["Burger Combo","🍔",249,"Fries + drink"],["Cold Coffee","🧋",129,"Thandi aur creamy"],["Family Thali","🍱",499,"4 logo ke liye"]]}
+fashion:{label:"Fashion / Kapde",tag:"Naya style, har din. Order WhatsApp par, delivery ghar tak.",items:[
+["Cotton Kurti",799,"Roz ke liye soft cotton, sab size",U("photo-1583391733956-3750e0ff4e8b")],
+["Men Premium T-Shirt",499,"Premium fit, 5 rang available",U("photo-1521572163474-6864f9cf17ab")],
+["Saree Collection",1499,"Festive special design",U("photo-1610189844806-e37t0a5c9c6a")],
+["Denim Jeans",1199,"Stretch comfort fit",U("photo-1542272604-787c3835535d")],
+["Summer Dress",999,"Halki aur stylish",U("photo-1595777457583-95e059d581b8")],
+["Winter Hoodie",1299,"Warm fleece, premium quality",U("photo-1556821840-3a63f95609a7")]]},
+electronics:{label:"Electronics",tag:"Latest gadget, sahi daam. Warranty ke saath.",items:[
+["Wireless Earbuds",1299,"40 ghante battery backup",U("photo-1590658268037-6bf12165a8df")],
+["Smart Watch",1999,"Call + fitness tracking",U("photo-1523275335684-37898b6baf30")],
+["Bluetooth Speaker",999,"Deep bass, 12 ghante play",U("photo-1608043152269-423dbba4e7e1")],
+["Fast Charger 65W",599,"30 minute me 60% charge",U("photo-1583863788434-e58a36330cf0")],
+["Power Bank 20000mAh",1499,"3 device ek saath charge",U("photo-1609091839311-d5365f9ff1c5")],
+["LED Bulb Pack (4)",399,"Bijli bachaye, tez roshni",U("photo-1507473885765-e6ed057f782c")]]},
+kirana:{label:"Kirana / Grocery",tag:"Ghar ka saaman, ghar tak. Taaza aur saaf.",items:[
+["Atta 10kg",449,"Chakki fresh, soft roti",U("photo-1627485937980-221c88ac04f2")],
+["Basmati Rice 5kg",549,"Lamba daana, behtareen khushboo",U("photo-1586201375761-83865001e31c")],
+["Toor Dal 1kg",159,"Protein bharpoor",U("photo-1515543904379-3d757afe72e4")],
+["Mustard Oil 1L",199,"Kachi ghani, shudh",U("photo-1474979266404-7eaacbcd87c5")],
+["Masala Combo Pack",299,"5 masale ek pack me",U("photo-1596040033229-a9821ebd058d")],
+["Sugar 5kg",225,"Saaf aur meethi",U("photo-1581441363689-1790c1c5b5f7")]]},
+jewellery:{label:"Jewellery",tag:"Chamak jo sab dekhein. Har occasion ke liye.",items:[
+["Gold Plated Necklace",2499,"Shaadi special design",U("photo-1599643478518-a784e5dc4c8f")],
+["Jhumka Earrings",799,"Traditional handcrafted",U("photo-1617038220319-276d3cfab638")],
+["Silver Anklet",1199,"925 sterling silver",U("photo-1611591437281-460bfbe1220a")],
+["Bangle Set (12)",999,"Rang-biranga set",U("photo-1611085583191-a3b181a88401")],
+["Ring Collection",1499,"Adjustable size",U("photo-1605100804763-247f67b3557e")],
+["Mangalsutra",1799,"Daily wear elegant design",U("photo-1602173574767-37ac01994b2a")]]},
+shoes:{label:"Shoes",tag:"Har kadam style ke saath. Sab size available.",items:[
+["Running Shoes",1799,"Halke, soft cushion sole",U("photo-1542291026-7eec264c27ff")],
+["White Sneakers",1499,"Har outfit ke saath jame",U("photo-1549298916-b41d501d3772")],
+["Comfort Sandals",699,"Roz ka aaram",U("photo-1603487742131-4160ec999306")],
+["Formal Shoes",1999,"Office premium look",U("photo-1614252369475-531eba835eb1")],
+["Sports Sandal",899,"Mazboot grip sole",U("photo-1602273660127-a0000560a4c1")],
+["Kids Light Shoes",799,"Chalte hi light jale",U("photo-1514989940723-e8e51635b782")]]},
+beauty:{label:"Beauty / Cosmetics",tag:"Glow jo dikhe. Original products only.",items:[
+["Matte Lipstick",399,"12 ghante stay, no smudge",U("photo-1586495777744-4413f21062fa")],
+["Vitamin C Face Serum",599,"7 din me visible glow",U("photo-1620916566398-39f1143ab7be")],
+["Hair Oil 200ml",349,"Baalo ke liye poshan",U("photo-1526947425960-945c6e72858f")],
+["Foundation",549,"Natural flawless finish",U("photo-1631730359585-38a4935cbec4")],
+["Perfume 100ml",899,"Poora din khushboo",U("photo-1541643600914-78b084683601")],
+["Gentle Face Wash",249,"Roz ki naram safai",U("photo-1556228720-195a672e8a03")]]},
+furniture:{label:"Furniture",tag:"Ghar ko do naya look. Free home delivery.",items:[
+["3-Seater Sofa",24999,"Premium fabric, mazboot frame",U("photo-1555041469-a586c61ea9bc")],
+["Study Table",5999,"Mazboot lakdi finish",U("photo-1518455027359-f3f8164ba6bd")],
+["Double Bed + Storage",18999,"Storage box ke saath",U("photo-1505693416388-ac5ce068fe85")],
+["Dining Set (4 Seater)",14999,"Poora parivaar ek saath",U("photo-1617806118233-18e1de247200")],
+["Bookshelf 5 Layer",3999,"Modern space-saving design",U("photo-1594620302200-9a762244a156")],
+["Office Chair",7499,"Back support, adjustable",U("photo-1505843490538-5133c6c7d0e1")]]},
+food:{label:"Restaurant / Food",tag:"Garam, taaza, time par. Order karo, khana ghar par.",items:[
+["Paneer Butter Masala",279,"Creamy makhani gravy",U("photo-1631452180519-c014fe946bc7")],
+["Veg Dum Biryani",199,"Dum style, raita saath",U("photo-1563379091339-03b21ab4a4f8")],
+["Masala Dosa",149,"Crispy, sambhar + chutney",U("photo-1630383249896-424e482df921")],
+["Burger Combo",249,"Fries + cold drink saath",U("photo-1568901346375-23c9450c58cd")],
+["Cold Coffee",129,"Thandi aur creamy",U("photo-1461023058943-07fcbe16d735")],
+["Family Thali (4 Log)",499,"Poora khana ek thali me",U("photo-1546833999-b9f581a1996d")]]}
 };
 const THEMES=[
-{name:"Teal Luxe",a:"#0f766e",b:"#14b8a6"},
-{name:"Royal Purple",a:"#6d28d9",b:"#a855f7"},
-{name:"Sunset",a:"#c2410c",b:"#f59e0b"},
-{name:"Midnight",a:"#1e3a8a",b:"#0ea5e9"}];
+{name:"Cyber Luxe",a:"#0f766e",b:"#14b8a6"},
+{name:"Nordic White",a:"#334155",b:"#64748b"},
+{name:"Midnight Flow",a:"#1e3a8a",b:"#0ea5e9"},
+{name:"Indigo Drift",a:"#6d28d9",b:"#a855f7"}];
 let theme=0,custom=[],cart={};
 const $=id=>document.getElementById(id);
 const inr=n=>"₹"+Number(n).toLocaleString("en-IN");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 $("cat").innerHTML=Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v.label}</option>`).join("");
-$("themes").innerHTML=THEMES.map((t,i)=>`<button class="theme${i==0?" on":""}" data-i="${i}"><i style="background:linear-gradient(90deg,${t.a},${t.b})"></i>${t.name}</button>`).join("");
-document.querySelectorAll(".theme").forEach(b=>b.onclick=()=>{theme=+b.dataset.i;document.querySelectorAll(".theme").forEach(x=>x.classList.toggle("on",x==b));preview();if($("store").style.display=="block")render();});
+$("themes").innerHTML=THEMES.map((t,i)=>`<button class="theme${i==0?" on":""}" data-i="${i}"><i style="background:linear-gradient(135deg,${t.a},${t.b})"></i>${t.name}</button>`).join("");
+document.querySelectorAll(".theme").forEach(b=>b.onclick=()=>{theme=+b.dataset.i;document.querySelectorAll(".theme").forEach(x=>x.classList.toggle("on",x==b));preview();render()});
 function cfg(){return{biz:$("biz").value.trim()||"Meri Dukaan",cat:$("cat").value,city:$("city").value.trim()||"India",wa:$("wa").value.replace(/\D/g,""),theme,custom}}
-function products(){const base=CATS[cfg().cat].items.map((x,i)=>({id:"b"+i,name:x[0],emo:x[1],price:x[2],desc:x[3]}));return base.concat(custom)}
-function preview(){const c=cfg(),t=THEMES[c.theme];$("phead").style.background=`linear-gradient(135deg,${t.a},${t.b})`;$("pname").textContent=c.biz;$("pcity").textContent=c.city+" • Online Store";$("mini").innerHTML=products().slice(0,4).map(p=>`<div class="mini"><div class="emo">${p.emo}</div><b>${p.name}</b><span>${inr(p.price)}</span></div>`).join("")}
-function render(){const c=cfg(),t=THEMES[c.theme];$("store").style.display="block";$("cartbtn").style.display="block";
-$("storebar").style.background=`linear-gradient(135deg,${t.a},${t.b})`;$("sname").textContent=c.biz;$("scity").textContent="📍 "+c.city+" • ⭐ 4.8 rating";$("stag").textContent=CATS[c.cat].tag+" Order WhatsApp par, delivery ghar tak.";
+function products(){const base=CATS[cfg().cat].items.map((x,i)=>({id:"b"+i,name:x[0],price:x[1],desc:x[2],img:x[3]}));return base.concat(custom)}
+function preview(){const c=cfg(),t=THEMES[c.theme];
+$("phead").style.background=`linear-gradient(135deg,${t.a},${t.b})`;
+$("pname").textContent=c.biz;$("pcity").textContent=c.city+" • Online Store";
+$("mini").innerHTML=products().slice(0,4).map(p=>`<div class="mini"><div class="imgw">🛍️<img src="${p.img}" alt="${esc(p.name)}" onerror="this.remove()"></div><div><b>${esc(p.name)}</b><span>${inr(p.price)}</span></div></div>`).join("")}
+function render(){const c=cfg(),t=THEMES[c.theme];
+$("storebar").style.background=`linear-gradient(120deg,${t.a},${t.b})`;
+$("sname").textContent=c.biz;$("scity").textContent="📍 "+c.city.toUpperCase()+" • ★ 4.8 RATING • FREE DELIVERY ₹499+";
+$("stag").textContent=CATS[c.cat].tag;
 let list=products();const q=$("q").value.toLowerCase();if(q)list=list.filter(p=>p.name.toLowerCase().includes(q));
-if($("sort").value=="low")list=[...list].sort((a,b)=>a.price-b.price);if($("sort").value=="high")list=[...list].sort((a,b)=>b.price-a.price);
-$("products").innerHTML=list.length?list.map(p=>`<div class="card"><div class="emo">${p.emo}</div><h3>${p.name}</h3><p>${p.desc||"Quality product, sahi daam."}</p><div class="price"><b>${inr(p.price)}</b><s>${inr(Math.round(p.price*1.4))}</s><span class="off">29% OFF</span></div><button class="add" data-id="${p.id}">🛒 Cart Me Daalo</button></div>`).join(""):'<p style="color:var(--mut)">Koi product nahi mila. Search badal ke dekho.</p>';
-document.querySelectorAll(".add").forEach(b=>b.onclick=()=>{cart[b.dataset.id]=(cart[b.dataset.id]||0)+1;cartUI();toast("Cart me add ho gaya ✓")});}
+if($("sort").value=="low")list=[...list].sort((a,b)=>a.price-b.price);
+if($("sort").value=="high")list=[...list].sort((a,b)=>b.price-a.price);
+$("products").innerHTML=list.length?list.map(p=>`<div class="card"><div class="imgw">🛍️<img src="${p.img}" alt="${esc(p.name)}" loading="lazy" onerror="this.remove()"><span class="offtag">29% OFF</span></div><div class="body"><h3>${esc(p.name)}</h3><p>${esc(p.desc||"Quality product, sahi daam.")}</p><div class="rate">★★★★★ <span>4.8 (120+ reviews)</span></div><div class="price"><b>${inr(p.price)}</b><s>${inr(Math.round(p.price*1.4))}</s></div><button class="add" data-id="${p.id}">🛒 Cart Me Daalo</button></div></div>`).join(""):'<p style="color:var(--mut)">Koi product nahi mila. Search badal ke dekho.</p>';
+document.querySelectorAll(".add").forEach(b=>b.onclick=()=>{cart[b.dataset.id]=(cart[b.dataset.id]||0)+1;cartUI();toast("Cart me add ho gaya ✓")})}
 function cartUI(){const n=Object.values(cart).reduce((a,b)=>a+b,0);$("cartbtn").textContent=`🛒 Cart (${n})`;
-const ps=products();let total=0;$("items").innerHTML=Object.entries(cart).map(([id,q])=>{const p=ps.find(x=>x.id==id);if(!p)return"";total+=p.price*q;return`<div class="lineitem"><span>${p.emo} ${p.name}<br><small>${inr(p.price)}</small></span><span class="qty"><button data-m="${id}">−</button> ${q} <button data-p="${id}">+</button></span><b>${inr(p.price*q)}</b></div>`}).join("")||'<p style="color:var(--mut);padding:14px 0">Cart khaali hai.</p>';
+const ps=products();let total=0;
+$("items").innerHTML=Object.entries(cart).map(([id,q])=>{const p=ps.find(x=>x.id==id);if(!p)return"";total+=p.price*q;
+return`<div class="lineitem"><span><b>${esc(p.name)}</b><br><small style="color:var(--mut)">${inr(p.price)} each</small></span><span class="qty"><button data-m="${id}">−</button> ${q} <button data-p="${id}">+</button></span><b>${inr(p.price*q)}</b></div>`}).join("")||'<p style="color:var(--mut);padding:14px 0">Cart khaali hai. Kuch add karo.</p>';
 $("total").textContent=inr(total);
 document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{cart[b.dataset.p]++;cartUI()});
-document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{cart[b.dataset.m]--;if(cart[b.dataset.m]<=0)delete cart[b.dataset.m];cartUI()});}
-function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
-function link(){const c=cfg();const enc=btoa(unescape(encodeURIComponent(JSON.stringify(c))));return location.origin+location.pathname+"#store="+enc}
-$("gen").onclick=()=>{if(!$("biz").value.trim()){toast("Pehle business ka naam daalo");$("biz").focus();return}cart={};render();cartUI();preview();localStorage.setItem("demoStore",JSON.stringify(cfg()));$("store").scrollIntoView({behavior:"smooth"});toast("Demo store ready hai 🚀")};
+document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{cart[b.dataset.m]--;if(cart[b.dataset.m]<=0)delete cart[b.dataset.m];cartUI()})}
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2300)}
+function link(){const enc=btoa(unescape(encodeURIComponent(JSON.stringify(cfg()))));return location.origin+location.pathname+"#store="+enc}
+$("gen").onclick=()=>{if(!$("biz").value.trim()){toast("Pehle business ka naam daalo");$("biz").focus();return}
+cart={};render();cartUI();preview();localStorage.setItem("demoStore",JSON.stringify(cfg()));
+$("store").scrollIntoView({behavior:"smooth"});toast("⚡ Website ready hai — 1 click me!")};
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(link());toast("Link copy ho gaya ✓")}catch(e){prompt("Link copy karo:",link())}};
-$("share").onclick=()=>{const c=cfg();window.open("https://wa.me/?text="+encodeURIComponent(`Namaste! ${c.biz} ka demo online store dekho 👇\n${link()}`),"_blank")};
-$("addp").onclick=()=>{const n=$("np").value.trim(),p=parseInt($("nprice").value);if(!n||!p){toast("Product naam aur price daalo");return}custom.push({id:"c"+Date.now(),name:n,emo:"🛍️",price:p,desc:"Client ka apna product."});$("np").value="";$("nprice").value="";render();preview();toast("Product add ho gaya ✓")};
+$("share").onclick=()=>{const c=cfg();window.open("https://wa.me/?text="+encodeURIComponent(`Namaste! ${c.biz} ki online dukaan dekho — 1 click me ready 👇\n${link()}`),"_blank")};
+$("talk").onclick=()=>window.open("https://wa.me/919953757593?text="+encodeURIComponent("Namaste HexBytes! Mujhe apni online dukaan banani hai."),"_blank");
+document.querySelectorAll(".planbtn").forEach(b=>b.onclick=()=>window.open("https://wa.me/919953757593?text="+encodeURIComponent(`Namaste HexBytes! Mujhe ${b.dataset.plan} wala plan chahiye. Demo store dekha, bahut badiya laga.`),"_blank"));
+$("addp").onclick=()=>{const n=$("np").value.trim(),p=parseInt($("nprice").value);
+if(!n||!p){toast("Product naam aur price daalo");return}
+custom.push({id:"c"+Date.now(),name:n,price:p,desc:"Client ka apna product.",img:U("photo-1441986300917-64674bd600d8")});
+$("np").value="";$("nprice").value="";render();preview();toast("Product add ho gaya ✓")};
 $("q").oninput=render;$("sort").onchange=render;
-["biz","city"].forEach(id=>$(id).oninput=preview);$("cat").onchange=()=>{custom=[];cart={};preview();if($("store").style.display=="block"){render();cartUI()}};
+["biz","city"].forEach(id=>$(id).oninput=()=>{preview();render()});
+$("cat").onchange=()=>{custom=[];cart={};preview();render();cartUI()};
 $("cartbtn").onclick=()=>{$("drawer").style.display="flex";cartUI()};
 $("close").onclick=()=>$("drawer").style.display="none";
 $("drawer").onclick=e=>{if(e.target.id=="drawer")$("drawer").style.display="none"};
-$("order").onclick=()=>{const c=cfg(),ps=products();const lines=Object.entries(cart).map(([id,q])=>{const p=ps.find(x=>x.id==id);return p?`• ${p.name} x${q} = ${inr(p.price*q)}`:""}).filter(Boolean);
+$("order").onclick=()=>{const c=cfg(),ps=products();
+const lines=Object.entries(cart).map(([id,q])=>{const p=ps.find(x=>x.id==id);return p?`• ${p.name} x${q} = ${inr(p.price*q)}`:""}).filter(Boolean);
 if(!lines.length){toast("Cart khaali hai");return}
 const total=Object.entries(cart).reduce((s,[id,q])=>{const p=ps.find(x=>x.id==id);return s+(p?p.price*q:0)},0);
-const num=c.wa?(c.wa.length==10?"91"+c.wa:c.wa):"";
-window.open(`https://wa.me/${num}?text=`+encodeURIComponent(`Namaste ${c.biz}! Mujhe order karna hai:\n${lines.join("\n")}\nTotal: ${inr(total)}` ),"_blank")};
-/* load from shared link or saved */
-(function(){try{let c=null;if(location.hash.startsWith("#store="))c=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(7)))));
+const num=c.wa?(c.wa.length==10?"91"+c.wa:c.wa):"919953757593";
+window.open(`https://wa.me/${num}?text=`+encodeURIComponent(`Namaste ${c.biz}! Mujhe order karna hai:\n${lines.join("\n")}\nTotal: ${inr(total)}`),"_blank")};
+/* 1-click ready: store pehle se bana hua dikhega */
+(function(){try{let c=null;
+if(location.hash.startsWith("#store="))c=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(7)))));
 else c=JSON.parse(localStorage.getItem("demoStore")||"null");
-if(c){$("biz").value=c.biz||"";$("cat").value=c.cat||"fashion";$("city").value=c.city||"";$("wa").value=c.wa||"";theme=c.theme||0;custom=c.custom||[];
-document.querySelectorAll(".theme").forEach((x,i)=>x.classList.toggle("on",i==theme));
-if(location.hash.startsWith("#store=")){render();cartUI()}}}catch(e){}
-preview()})();
+if(c){$("biz").value=c.biz||"Sharma Fashion";$("cat").value=c.cat||"fashion";$("city").value=c.city||"Delhi";$("wa").value=c.wa||"";theme=c.theme||0;custom=c.custom||[];
+document.querySelectorAll(".theme").forEach((x,i)=>x.classList.toggle("on",i==theme))}}catch(e){}
+preview();render();cartUI()})();
 </script>
 </body>
 </html>
